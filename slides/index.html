@@ -408,7 +408,6 @@ body { background: var(--paper); color: var(--ink); margin: 0; }
     Every step is a skill with a template, so the output has the same structure every time.
     Traceable: requirement → use case → business rule → code → test.
   </aside>
-  <div class="source"><a href="https://unifiedprocess.ai" target="_blank" rel="noopener">unifiedprocess.ai</a></div>
 </section>
 
 <section>
@@ -624,7 +623,7 @@ BR-001 A reservation is at least one night.</div>
 <section>
   <div class="eyebrow"><b>Use cases</b><span>1:03</span></div>
   <h2>Every document has a status</h2>
-  <div class="diagram"><img src="aiup-documents.svg" style="max-height:480px" alt="The documents of the AI Unified Process with their status. Functional requirement: Open, In Progress, Implemented, Verified, derived from the linking use cases; Deferred and Rejected are scope decisions. Use case: Draft by /use-case-spec, Reviewed by you after /spec-review, Approved by the Product Owner, Implemented and Tested by you after /use-case-coverage, Done by /acceptance-protocol. Open question OQ-XXX: Open by any skill that finds a gap, Answered by a person via /open-questions, Resolved by the skill that changes the spec, or Withdrawn. Acceptance protocol: Open, then Closed."></div>
+  <div class="diagram" style="padding:0.3em 0.5em"><img src="aiup-documents.svg" style="max-height:590px; width:100%" alt="The documents of the AI Unified Process with their status. Functional requirement: Open, In Progress, Implemented, Verified, derived from the linking use cases; Deferred and Rejected are scope decisions. Use case: Draft by /use-case-spec, Reviewed by you after /spec-review, Approved by the Product Owner, Implemented and Tested by you after /use-case-coverage, Done by /acceptance-protocol. Open question OQ-XXX: Open by any skill that finds a gap, Answered by a person via /open-questions, Resolved by the skill that changes the spec, or Withdrawn. Acceptance protocol: Open, then Closed."></div>
   <aside class="notes">
     The skills never promote a use case on their own: a person sets Reviewed, Approved, Implemented and Tested. /use-case-coverage only proposes the next status.
     Open questions are the way to say "I don't know" instead of guessing. A blocking question that is Open or Answered keeps its use case from moving to Approved; /spec-review fails from Tested on.
