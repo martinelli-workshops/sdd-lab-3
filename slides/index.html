@@ -402,7 +402,7 @@ body { background: var(--paper); color: var(--ink); margin: 0; }
 <section>
   <div class="eyebrow"><b>AI Unified Process</b><span>0:18</span></div>
   <h2>AI Unified Process at a glance</h2>
-  <div class="diagram"><img src="aiup-workflow.svg" style="max-height:none; width:100%" alt="The skills of the AI Unified Process by phase: /requirements in Inception; /entity-model, /use-case-diagram, the optional /business-process, and /stack in Elaboration; /use-case-spec, /use-case-implement, /use-case-test, /use-case-coverage, /test-case and /test-case-implement in Construction; /acceptance-protocol, /user-guide and /release-notes in Transition. /spec-review, /next, /open-questions and /reverse-engineer run at any point."></div>
+  <div class="diagram"><img src="aiup-workflow.svg" style="max-height:none; width:100%" alt="The skills of the AI Unified Process by phase: /requirements in Inception; /entity-model, /use-case-diagram, the optional /business-process, and /stack in Elaboration; /use-case-spec, /spec-review between the specification and the code, /use-case-implement, /use-case-test, /use-case-coverage, /test-case and /test-case-implement in Construction; /acceptance-protocol, /user-guide and /release-notes in Transition. /spec-review, /next, /open-questions and /reverse-engineer run at any point."></div>
   <aside class="notes">
     Iterative: one use case at a time, from spec to tested code.
     Every step is a skill with a template, so the output has the same structure every time.
@@ -621,6 +621,18 @@ BR-001 A reservation is at least one night.</div>
   <aside class="notes">Show one generated use case from Lab 1 if someone has it. The skill asks questions first; answering them is the work.</aside>
 </section>
 
+<section>
+  <div class="eyebrow"><b>Use cases</b><span>1:03</span></div>
+  <h2>Every document has a status</h2>
+  <div class="diagram"><img src="aiup-documents.svg" style="max-height:480px" alt="The documents of the AI Unified Process with their status. Functional requirement: Open, In Progress, Implemented, Verified, derived from the linking use cases; Deferred and Rejected are scope decisions. Use case: Draft by /use-case-spec, Reviewed by you after /spec-review, Approved by the Product Owner, Implemented and Tested by you after /use-case-coverage, Done by /acceptance-protocol. Open question OQ-XXX: Open by any skill that finds a gap, Answered by a person via /open-questions, Resolved by the skill that changes the spec, or Withdrawn. Acceptance protocol: Open, then Closed."></div>
+  <aside class="notes">
+    The skills never promote a use case on their own: a person sets Reviewed, Approved, Implemented and Tested. /use-case-coverage only proposes the next status.
+    Open questions are the way to say "I don't know" instead of guessing. A blocking question that is Open or Answered keeps its use case from moving to Approved; /spec-review fails from Tested on.
+    Changing a use case that is already Reviewed or later moves it back: /use-case-spec suggests Draft, or Approved once the product owner approved the change. That is Lab 5.
+    Functional requirements derive their status from the use cases that link them.
+  </aside>
+</section>
+
 <!-- ============ LAB 2 ============ -->
 <section class="lab" data-background-color="var(--lab)">
   <div class="lab-head">
@@ -647,9 +659,9 @@ BR-001 A reservation is at least one night.</div>
     <div>
       <h3>Done when</h3>
       <ul>
-        <li>The agent's open questions are answered</li>
-        <li><code>/spec-review</code> shows no blocking findings for your use case</li>
-        <li>You would sign it as the hotel owner</li>
+        <li>No blocking open question left in <code>docs/open_questions.md</code></li>
+        <li><code>/spec-review</code> shows no blocking findings: set the status to <i>Reviewed</i></li>
+        <li>You would sign it as the hotel owner: <i>Approved</i></li>
         <li><b>Bonus:</b> which review finding surprised you?</li>
       </ul>
     </div>
@@ -781,7 +793,7 @@ BR-001 A reservation is at least one night.</div>
       <h3>Done when</h3>
       <ul>
         <li>The application starts and the main scenario works</li>
-        <li>The agent recorded gaps in <code>docs/open_questions.md</code> instead of guessing</li>
+        <li>The agent recorded gaps in <code>docs/open_questions.md</code> instead of guessing; <code>/open-questions</code> lists them</li>
         <li><b>Bonus:</b> ask the agent which design decisions it made for you</li>
       </ul>
     </div>
@@ -815,6 +827,7 @@ BR-001 A reservation is at least one night.</div>
       <h3>Done when</h3>
       <ul>
         <li>The tests are green and the gaps are closed or explained</li>
+        <li>Set the status <code>/use-case-coverage</code> proposes: <i>Implemented</i>, then <i>Tested</i></li>
         <li>You noted the tokens for this use case, spec to test</li>
         <li><b>Bonus:</b> <code>/use-case-coverage UC-### html</code> and open the report in <code>docs/coverage</code></li>
       </ul>
@@ -852,7 +865,7 @@ BR-001 A reservation is at least one night.</div>
     <div class="box" style="border-color:var(--accent)">
       <h3>Correction after implementation</h3>
       <p class="muted small">Code and tests exist. The behavior is wrong or the rule changed.</p>
-      <div class="chain small" style="margin:0.4em 0 0.6em"><code>/use-case-spec</code><span class="arr">→</span><code>/use-case-implement</code><span class="arr">→</span><code>/use-case-test</code><span class="arr">→</span><code>/use-case-coverage</code></div>
+      <div class="chain small" style="margin:0.4em 0 0.6em"><code>/use-case-spec</code><span class="arr">→</span><code>/spec-review</code><span class="arr">→</span><code>/use-case-implement</code><span class="arr">→</span><code>/use-case-test</code><span class="arr">→</span><code>/use-case-coverage</code></div>
       <ul>
         <li>Correct the use case first, never only the code</li>
         <li>Failing tests show where code no longer matches</li>
@@ -874,6 +887,7 @@ BR-001 A reservation is at least one night.</div>
   </div>
   <p class="small" style="margin:0 0 0.2em">The hotel owners: <b>“A stay is at most 14 nights.”</b> Change the use case first.</p>
   <div class="cmd" style="grid-template-columns: auto auto; justify-content: start; column-gap: 0.6em">
+    <code>/use-case-spec UC-###</code>
     <code>/spec-review UC-###</code>
     <code>/use-case-implement UC-###</code>
     <code>/use-case-test UC-###</code>
@@ -885,6 +899,7 @@ BR-001 A reservation is at least one night.</div>
       <ul>
         <li>The spec diff: a new or changed <code>BR-###</code></li>
         <li>Which tests failed before the code was updated?</li>
+        <li>The status: back to <i>Draft</i> or <i>Approved</i>, then <i>Tested</i> again</li>
       </ul>
     </div>
     <div>
