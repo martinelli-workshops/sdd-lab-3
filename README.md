@@ -5,6 +5,8 @@ This is the companion application for the three-hour workshop **Hands-on Spec-Dr
 You build a hotel reservation system (HRS) by driving the implementation from specifications with the
 **AI Unified Process** and an AI agent (Claude Code recommended; Copilot CLI, Codex or others work too).
 
+**Slides:** [martinelli-workshops.github.io/sdd-lab-3](https://martinelli-workshops.github.io/sdd-lab-3/)
+
 ## Start Your Environment Now
 
 Choose one. Both work equally well. The setup runs in the background while we talk; the first lab starts after about 40 minutes.
