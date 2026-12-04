@@ -121,7 +121,7 @@ and nothing else.
 **Element:** UC-001 BR-001  
 **Raised by:** /use-case-spec, 2026-12-04  
 **Blocking:** No  
-**Status:** Answered  
+**Status:** Resolved  
 **Assumed:** An arrival date of today is allowed; only arrival dates before today are rejected.  
 
 FR-001 does not say how short-notice a stay may be. Readings: (a) today is allowed; (b) the arrival date must be at
@@ -129,13 +129,14 @@ least tomorrow; (c) today is allowed only until a cut-off time.
 
 **Answer:** Confirmed  
 **Answered by:** Simon Martinelli, 2026-12-04  
+**Resolved in:** UC-001 BR-001  
 
 ## OQ-010: What does the system offer when the number of persons exceeds every room category?
 
 **Element:** UC-001 A4  
 **Raised by:** /use-case-spec, 2026-12-04  
 **Blocking:** No  
-**Status:** Answered  
+**Status:** Resolved  
 **Assumed:** The system shows the largest maximum number of persons and tells the guest to make one reservation per room or to contact the hotel; it does not offer a combination of rooms.  
 
 A reservation is for one room category (glossary), so a group larger than the largest room category cannot reserve in
@@ -143,3 +144,34 @@ one step. Readings: (a) message only; (b) the search proposes a combination of r
 
 **Answer:** Confirmed  
 **Answered by:** Simon Martinelli, 2026-12-04  
+**Resolved in:** UC-001 A4  
+
+## OQ-011: How is the language of the availability search chosen?
+
+**Element:** NFR-012  
+**Raised by:** /use-case-implement, 2026-12-04  
+**Blocking:** No  
+**Status:** Resolved  
+
+NFR-012 requires all pages in German and English, but no requirement or use case says how a guest's language is
+chosen. Readings: (a) from the browser locale, German for a German locale and English for every other; (b) from the
+browser locale with a language switch on the page; (c) a language switch only.
+
+**Answer:** From the browser locale: German when the browser prefers German, English for every other locale; no language switch.  
+**Answered by:** Simon Martinelli, 2026-12-04  
+**Resolved in:** NFR-012  
+
+## OQ-012: Which time zone decides what today is for the arrival date?
+
+**Element:** UC-001 BR-001  
+**Raised by:** /use-case-implement, 2026-12-04  
+**Blocking:** No  
+**Status:** Resolved  
+
+BR-001 rejects an arrival date before today, and BR-002 limits it to 365 days after today, but neither says whose
+today it is. Readings: (a) the hotel's time zone; (b) the server's default time zone; (c) the guest's time zone.
+BR-002 depends on the same answer.
+
+**Answer:** Today is the current date in the hotel's time zone, Europe/Zurich.  
+**Answered by:** Simon Martinelli, 2026-12-04  
+**Resolved in:** UC-001 BR-001  

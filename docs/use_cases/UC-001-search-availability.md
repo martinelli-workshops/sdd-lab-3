@@ -92,7 +92,7 @@ _None — the use case changes no data._
 ### BR-001: Valid Date Range
 
 The departure date must be after the arrival date, and the arrival date must not be before today. An arrival date of
-today is allowed.
+today is allowed. Today is the current date in the hotel's time zone, Europe/Zurich; BR-002 uses the same date.
 
 ### BR-002: Reservation Window
 
