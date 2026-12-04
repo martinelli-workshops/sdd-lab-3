@@ -1,0 +1,68 @@
+@startuml Use Cases Overview
+left to right direction
+
+actor "Guest" as guest
+actor "Receptionist" as receptionist
+actor "Housekeeper" as housekeeper
+actor "Manager" as manager
+actor "Email Server" as email <<system>>
+
+rectangle "Hotel Management System" {
+    usecase "UC-001\nSearch Availability" as UC001
+    usecase "UC-002\nMake Reservation" as UC002
+    usecase "UC-003\nView Own Reservation" as UC003
+    usecase "UC-004\nCancel Own Reservation" as UC004
+
+    usecase "UC-005\nCreate Reservation for Guest" as UC005
+    usecase "UC-006\nChange Reservation" as UC006
+    usecase "UC-007\nCancel Reservation for Guest" as UC007
+    usecase "UC-008\nSearch Reservations" as UC008
+    usecase "UC-009\nCheck In Guest" as UC009
+    usecase "UC-010\nCheck Out Guest" as UC010
+    usecase "UC-011\nRecord No-Show" as UC011
+    usecase "UC-012\nView Room Overview" as UC012
+
+    usecase "UC-013\nMark Room Clean" as UC013
+    usecase "UC-014\nReport Room Defect" as UC014
+
+    usecase "UC-015\nManage Room Categories" as UC015
+    usecase "UC-016\nManage Rooms" as UC016
+    usecase "UC-017\nSet Room Out of Service" as UC017
+    usecase "UC-018\nView Occupancy Report" as UC018
+    usecase "UC-019\nView Revenue Report" as UC019
+    usecase "UC-020\nManage Staff Members" as UC020
+}
+
+guest --> UC001
+guest --> UC002
+guest --> UC003
+guest --> UC004
+
+receptionist --> UC005
+receptionist --> UC006
+receptionist --> UC007
+receptionist --> UC008
+receptionist --> UC009
+receptionist --> UC010
+receptionist --> UC011
+receptionist --> UC012
+
+housekeeper --> UC013
+housekeeper --> UC014
+
+manager --> UC015
+manager --> UC016
+manager --> UC017
+manager --> UC018
+manager --> UC019
+manager --> UC020
+
+receptionist <|-- manager
+housekeeper <|-- manager
+
+UC002 --> email
+
+note "A Manager reaches all staff functions (NFR-007)." as N1
+manager .. N1
+
+@enduml
