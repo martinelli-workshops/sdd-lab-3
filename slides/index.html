@@ -186,6 +186,17 @@ body { background: var(--paper); color: var(--ink); margin: 0; }
 /* Skill chains for the scenario workflows */
 .chain { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3em 0.35em; }
 .chain code, .agents code { white-space: nowrap; }
+.ag-flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; gap: 0.5em 0.4em; align-items: stretch; margin-top: 0.4em; }
+.ag-flow > * { min-width: 0; }
+.ag-flow .box { display: grid; gap: 0.3em; align-content: start; font-size: 0.68em; padding: 0.7em 0.8em; }
+.ag-flow .box b { font-family: var(--font-display); color: var(--accent); font-size: 1.15em; }
+.ag-flow .box code { font-size: 0.8em; width: fit-content; }
+.ag-arr { align-self: center; color: var(--muted); font-family: var(--font-mono); font-size: 1.1em; }
+.ag-review { grid-column: 1 / -1; border: 2px solid var(--accent); border-radius: 8px; padding: 0.5em 0.9em; font-size: 0.68em; text-align: center; }
+.ag-review b { font-family: var(--font-display); color: var(--accent); }
+.reveal .ag-contract { font-size: 0.8em; margin: 0.8em 0; }
+.agents .cols3 h3 { color: var(--accent); }
+.ag-flow .box, .agents .cols3 { line-height: 1.35; }
 .chain .arr { color: var(--muted); font-family: var(--font-mono); }
 .chain .opt { opacity: 0.7; }
 .flows table { font-size: 0.6em; }
@@ -969,7 +980,6 @@ BR-001 A reservation is at least one night.</div>
         <li>The agent builds faster than the business can decide what it wants</li>
         <li>Unclear requirements give plausible but wrong code</li>
         <li>Large legacy code does not fit. The agent sees only what you give it</li>
-        <li>Modularity is now a requirement: self-contained systems keep the context small</li>
         <li>A short use case is cheaper than reading a whole module</li>
       </ul>
     </div>
@@ -984,11 +994,38 @@ BR-001 A reservation is at least one night.</div>
       </ul>
     </div>
   </div>
-  <p class="small muted" style="margin-top:0.9em">Teams get smaller (1–2 developers per system), move from sprints to Kanban and track progress per use case.</p>
 </section>
 
 <section>
   <div class="eyebrow"><b>Practice</b><span>2:50</span></div>
+  <h2>Impact on architecture and teams</h2>
+  <div class="cols">
+    <div class="box">
+      <h3>Architecture</h3>
+      <ul>
+        <li><b>Modularity is a requirement:</b> self-contained systems keep the context small</li>
+        <li><b>Vertical slices:</b> one use case cuts through all layers, built bottom-up</li>
+        <li><b>One way per layer:</b> the agent copies patterns, good and bad</li>
+        <li><b>Decide early, enforce always:</b> ADRs and the stack before the first use case, ArchUnit as a sensor</li>
+        <li><b>Boring technology wins:</b> frameworks the model knows well</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Teams</h3>
+      <ul>
+        <li><b>Smaller teams:</b> 1–2 developers per system</li>
+        <li><b>The work moves</b> from typing code to writing specs and reviewing</li>
+        <li><b>Business sits closer:</b> one owner per use case answers the open questions</li>
+        <li><b>Kanban instead of sprints:</b> progress per use case and its status</li>
+        <li><b>The harness is a team asset:</b> skills and rules are versioned and reviewed like code</li>
+      </ul>
+    </div>
+  </div>
+  <p class="small muted" style="margin-top:0.9em">Juniors need deliberate practice: reviewing generated code is not the same as learning to write it.</p>
+</section>
+
+<section>
+  <div class="eyebrow"><b>Practice</b><span>2:51</span></div>
   <h2>Risk-based review at Anthropic</h2>
   <div class="review">
     <ol class="steps">
@@ -1022,7 +1059,7 @@ BR-001 A reservation is at least one night.</div>
 </section>
 
 <section>
-  <div class="eyebrow"><b>Token economy</b><span>2:51</span></div>
+  <div class="eyebrow"><b>Token economy</b><span>2:52</span></div>
   <h2>Input tokens drive the cost</h2>
   <div class="cols">
     <div>
@@ -1045,7 +1082,7 @@ BR-001 A reservation is at least one night.</div>
 </section>
 
 <section>
-  <div class="eyebrow"><b>Risks</b><span>2:52</span></div>
+  <div class="eyebrow"><b>Risks</b><span>2:53</span></div>
   <h2>Risks and how to handle them</h2>
   <table>
     <tr><th>Risk</th><th>Mitigation</th></tr>
@@ -1059,7 +1096,7 @@ BR-001 A reservation is at least one night.</div>
 </section>
 
 <section>
-  <div class="eyebrow"><b>Practice</b><span>2:53</span></div>
+  <div class="eyebrow"><b>Practice</b><span>2:54</span></div>
   <h2>Where it helps, and where it does not</h2>
   <div class="cols">
     <div class="box" style="border-color:var(--accent)">
@@ -1116,16 +1153,24 @@ BR-001 A reservation is at least one night.</div>
 <!-- ============ BACKUP ============ -->
 <section class="agents">
   <div class="eyebrow"><b>Backup</b><span>Agentic Platform</span></div>
-  <h2>From skills to dedicated agents</h2>
-  <table>
-    <tr><th>Agent</th><th>Skills</th><th>Produces</th></tr>
-    <tr><td><b>Requirements</b></td><td><code>/requirements</code> <code>/open-questions</code></td><td>Requirements catalog, glossary, open questions</td></tr>
-    <tr><td><b>Specification</b></td><td><code>/use-case-diagram</code> <code>/entity-model</code> <code>/use-case-spec</code> <code>/reverse-engineer</code></td><td>Use cases, entity model</td></tr>
-    <tr><td><b>Implementation</b></td><td><code>/use-case-implement</code> and the layer skills</td><td>Code with UC/BR markers</td></tr>
-    <tr><td><b>Test</b></td><td><code>/use-case-test</code> <code>/test-case</code> <code>/test-case-implement</code></td><td>Tests per flow and business rule</td></tr>
-    <tr class="hl"><td><b>Review</b></td><td><code>/spec-review</code> <code>/use-case-coverage</code></td><td>Findings, impact analysis, coverage matrix</td></tr>
-  </table>
-  <p class="small muted" style="margin-top:0.8em">The use cases are the contract between the agents. Each agent reads and writes only its own artifacts.</p>
+  <h2>One agent per role</h2>
+  <p class="small muted" style="margin-top:-0.6em">In the workshop, you ran every skill yourself in one session. On the Agentic Platform, each role is a dedicated agent.</p>
+  <div class="ag-flow">
+    <div class="box"><b>Requirements</b><span>Requirements catalog, glossary, open questions</span><code>/requirements</code></div>
+    <div class="ag-arr">→</div>
+    <div class="box"><b>Specification</b><span>Use cases, entity model</span><code>/use-case-spec</code></div>
+    <div class="ag-arr">→</div>
+    <div class="box"><b>Implementation</b><span>Code with UC/BR markers</span><code>/use-case-implement</code></div>
+    <div class="ag-arr">→</div>
+    <div class="box"><b>Test</b><span>Tests per flow and business rule</span><code>/use-case-test</code></div>
+    <div class="ag-review"><b>Review agent</b> checks every handover: <code>/spec-review</code> <code>/use-case-coverage</code></div>
+  </div>
+  <p class="ag-contract">The agents do not talk to each other. They hand over through the documents: <b>the use cases are the contract.</b></p>
+  <div class="cols3 small">
+    <div><h3>Small context</h3>Each agent loads only the documents of its role.</div>
+    <div><h3>Clear ownership</h3>Each agent writes only its own documents.</div>
+    <div><h3>In parallel</h3>Different use cases can be at different stages.</div>
+  </div>
 </section>
 
 </div>

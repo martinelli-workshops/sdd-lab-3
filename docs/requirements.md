@@ -40,20 +40,12 @@ from [vision.md](vision.md). Domain terms follow the [glossary](glossary.md).
 
 | ID      | Title                  | Requirement                                                                                                                               | Category        | Priority | Status |
 |---------|------------------------|-------------------------------------------------------------------------------------------------------------------------------------------|-----------------|----------|--------|
-| NFR-001 | Response Time          | 95% of server requests (page navigations, availability searches) must be answered within 500 milliseconds, measured at the server. | Performance     | High     | Open   |
-| NFR-002 | Concurrent Sessions    | With 50 simultaneous sessions of guests and staff members, the system must still meet the response time of NFR-001. | Scalability     | Medium   | Open   |
-| NFR-003 | Availability           | Online reservation (FR-001 to FR-005) must be available 99.5% of the time per calendar month, excluding downtimes announced 48 hours in advance.   | Availability    | High     | Open   |
-| NFR-004 | Data Backup            | The database must be backed up at least once every hour (at most 1 hour of data lost), and a restore must be completed within 2 hours. | Availability    | High     | Open   |
-| NFR-005 | Encrypted Transport    | All traffic between browser and server must use HTTPS with TLS 1.2 or higher; plain HTTP requests must be redirected to HTTPS.          | Security        | High     | Open   |
-| NFR-006 | Staff Authentication   | Every function except FR-001 to FR-005 must require a staff member to sign in with a username and a password of at least 12 characters. | Security        | High     | Open   |
-| NFR-007 | Role-Based Access      | A staff member must reach only the functions assigned to their role: a Receptionist and a Housekeeper reach the functions whose user story names their role, a Manager reaches all staff functions. 100% of role/function combinations must be verified by tests. | Security        | High     | Open   |
-| NFR-008 | Guest Access Check     | A guest must reach a reservation only with the matching reservation number and email address. Reservation numbers must be random, non-sequential, and at least 8 characters long. After 5 failed attempts for one reservation number within 15 minutes, further attempts for it must be refused for 15 minutes. | Security        | High     | Open   |
-| NFR-009 | Change Log             | Every creation, change, and cancellation of a reservation, every check-in, check-out, recorded payment, and no-show, every change of guest registration data, and every creation and deactivation of a staff member account must be logged with timestamp and staff member (or "guest"), kept for 12 months. | Security        | Medium   | Open   |
-| NFR-010 | Accessibility          | The pages for FR-001 to FR-005 must conform to WCAG 2.1 level AA.                                                                         | Usability       | Medium   | Open   |
-| NFR-011 | Mobile Layout          | All pages must be usable without horizontal scrolling on screens from 360 px width, so housekeepers can work on a phone.                 | Usability       | High     | Open   |
-| NFR-012 | Languages              | All pages and the confirmation email must be available in German and English.                                                   | Usability       | Medium   | Open   |
-| NFR-013 | Browser Support        | All pages must work in the latest two versions of Chrome, Firefox, Safari, and Edge on the desktop, and of Safari on iOS and Chrome on Android. | Portability     | High     | Open   |
-| NFR-014 | Email Resilience       | A reservation must succeed even when the SMTP server of C-007 is unavailable; the confirmation email must then be retried for at least 24 hours. | Reliability     | Medium   | Open   |
+| NFR-001 | Response Time          | Every page and availability search must respond within 500 milliseconds.                                                                  | Performance     | High     | Open   |
+| NFR-002 | Guest Access Check     | A guest must see a reservation only with the matching reservation number and email address; reservation numbers must not be guessable. | Security        | High     | Open   |
+| NFR-003 | Change Log             | Every change to a reservation must be logged with the time and who made it.                                                               | Security        | Medium   | Open   |
+| NFR-004 | Accessibility          | The pages for FR-001 to FR-005 must conform to WCAG 2.1 level AA.                                                                         | Usability       | Medium   | Open   |
+| NFR-005 | Languages              | All pages and the confirmation email must be available in German and English.                                                             | Usability       | Medium   | Open   |
+| NFR-006 | Email Resilience       | A reservation must succeed even when the SMTP server of C-007 is unavailable; the confirmation email must then be retried for at least 24 hours. | Reliability     | Medium   | Open   |
 
 ## Constraints
 
@@ -69,5 +61,5 @@ from [vision.md](vision.md). Domain terms follow the [glossary](glossary.md).
 | C-008 | Information Duty        | Before a guest submits a reservation, the system must show which personal data is collected, for which purpose, and who is responsible. | Regulatory | nDSG Art. 19             | High     | Open   |
 | C-009 | Right of Access         | On request, the manager must be able to export all personal data stored about a guest, so it can be handed over within 30 days.  | Regulatory  | nDSG Art. 25               | High     | Open   |
 | C-010 | Data Minimization       | Personal data of a guest must be anonymized 24 months after the departure date; the amounts of stays and payments are kept for 10 years without personal data. | Regulatory  | nDSG Art. 6(4), OR Art. 958f | High     | Open   |
-| C-011 | Data Security           | Personal data must be protected against unauthorized access at least by the measures of NFR-005 to NFR-009.| Regulatory  | nDSG Art. 8                | High     | Open   |
+| C-011 | Data Security           | Personal data must be protected against unauthorized access at least by the measures of NFR-002 and NFR-003.| Regulatory  | nDSG Art. 8                | High     | Open   |
 | C-012 | Database                | The system stores its data in an H2 database in file mode; no separate database server is operated. | Technical   |                            | High     | Open   |
