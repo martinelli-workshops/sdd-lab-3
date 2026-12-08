@@ -320,7 +320,7 @@ body { background: var(--paper); color: var(--ink); margin: 0; }
     <div class="t">1:50</div><div class="lab">Lab 3 · Implement the use case</div><div class="d">25'</div>
     <div class="t">2:15</div><div class="lab">Lab 4 · Tests and coverage</div><div class="d">15'</div>
     <div class="t">2:30</div><div class="lab">Lab 5 · Change a requirement</div><div class="d">15'</div>
-    <div class="t">2:45</div><div>New features, brownfield, lessons from projects, risks</div><div class="d">10'</div>
+    <div class="t">2:45</div><div>Outlook: processes, test cases, E2E. New features, brownfield, lessons, risks</div><div class="d">10'</div>
     <div class="t">2:55</div><div>Wrap-up and questions</div><div class="d">5'</div>
   </div>
 </section>
@@ -923,9 +923,44 @@ BR-001 A reservation is at least one night.</div>
   </div>
 </section>
 
+<!-- ============ OUTLOOK: PROCESSES, TEST CASES, E2E ============ -->
+<section>
+  <div class="eyebrow"><b>Outlook</b><span>2:45</span></div>
+  <h2>Beyond one use case</h2>
+  <div class="chain small" style="margin:-0.2em 0 0.7em"><code>/business-process</code><span class="arr">→</span><code>/test-case BP-###</code><span class="arr">→</span><code>/test-case-implement TC-###</code></div>
+  <div class="cols3" style="font-size:0.8em">
+    <div class="box">
+      <h3>Business process</h3>
+      <ul>
+        <li>BPMN in <code>docs/processes</code></li>
+        <li>One lane per actor</li>
+        <li>Every activity is one use case</li>
+        <li class="muted">Reserve, check in, check out</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Test case</h3>
+      <ul>
+        <li>Chains use cases into a journey</li>
+        <li>Flow table with concrete test data</li>
+        <li>One per path through the process</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>E2E test</h3>
+      <ul>
+        <li>Playwright with Drama Finder</li>
+        <li><code>TC###…IT</code>, one step per Flow row</li>
+        <li>Runs in <code>./mvnw verify</code></li>
+      </ul>
+    </div>
+  </div>
+  <p class="kicker">One use case: Browserless, in process. A journey: Playwright, in the browser.</p>
+</section>
+
 <!-- ============ SCENARIOS BEYOND THE LAB ============ -->
 <section>
-  <div class="eyebrow"><b>Scenarios</b><span>2:45</span></div>
+  <div class="eyebrow"><b>Scenarios</b><span>2:46</span></div>
   <h2>New feature or correction?</h2>
   <table>
     <tr><th>The request</th><th>What it becomes</th><th>Skills</th></tr>
