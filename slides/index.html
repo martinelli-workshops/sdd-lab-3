@@ -185,18 +185,7 @@ body { background: var(--paper); color: var(--ink); margin: 0; }
 
 /* Skill chains for the scenario workflows */
 .chain { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3em 0.35em; }
-.chain code, .agents code { white-space: nowrap; }
-.ag-flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; gap: 0.5em 0.4em; align-items: stretch; margin-top: 0.4em; }
-.ag-flow > * { min-width: 0; }
-.ag-flow .box { display: grid; gap: 0.3em; align-content: start; font-size: 0.68em; padding: 0.7em 0.8em; }
-.ag-flow .box b { font-family: var(--font-display); color: var(--accent); font-size: 1.15em; }
-.ag-flow .box code { font-size: 0.8em; width: fit-content; }
-.ag-arr { align-self: center; color: var(--muted); font-family: var(--font-mono); font-size: 1.1em; }
-.ag-review { grid-column: 1 / -1; border: 2px solid var(--accent); border-radius: 8px; padding: 0.5em 0.9em; font-size: 0.68em; text-align: center; }
-.ag-review b { font-family: var(--font-display); color: var(--accent); }
-.reveal .ag-contract { font-size: 0.8em; margin: 0.8em 0; }
-.agents .cols3 h3 { color: var(--accent); }
-.ag-flow .box, .agents .cols3 { line-height: 1.35; }
+.chain code { white-space: nowrap; }
 .chain .arr { color: var(--muted); font-family: var(--font-mono); }
 .chain .opt { opacity: 0.7; }
 .flows table { font-size: 0.6em; }
@@ -1184,29 +1173,6 @@ BR-001 A reservation is at least one night.</div>
     <dt>AI Unified Process</dt><dd><a href="https://unifiedprocess.ai" target="_blank" rel="noopener">unifiedprocess.ai</a></dd>
     <dt>Lab</dt><dd><a href="https://github.com/martinelli-workshops/sdd-lab-3" target="_blank" rel="noopener">github.com/martinelli-workshops/sdd-lab-3</a></dd>
   </dl>
-</section>
-
-<!-- ============ BACKUP ============ -->
-<section class="agents">
-  <div class="eyebrow"><b>Backup</b><span>Agentic Platform</span></div>
-  <h2>One agent per role</h2>
-  <p class="small muted" style="margin-top:-0.6em">In the workshop, you ran every skill yourself in one session. On the Agentic Platform, each role is a dedicated agent.</p>
-  <div class="ag-flow">
-    <div class="box"><b>Requirements</b><span>Requirements catalog, glossary, open questions</span><code>/requirements</code></div>
-    <div class="ag-arr">→</div>
-    <div class="box"><b>Specification</b><span>Use cases, entity model</span><code>/use-case-spec</code></div>
-    <div class="ag-arr">→</div>
-    <div class="box"><b>Implementation</b><span>Code with UC/BR markers</span><code>/use-case-implement</code></div>
-    <div class="ag-arr">→</div>
-    <div class="box"><b>Test</b><span>Tests per flow and business rule</span><code>/use-case-test</code></div>
-    <div class="ag-review"><b>Review agent</b> checks every handover: <code>/spec-review</code> <code>/use-case-coverage</code></div>
-  </div>
-  <p class="ag-contract">The agents do not talk to each other. They hand over through the documents: <b>the use cases are the contract.</b></p>
-  <div class="cols3 small">
-    <div><h3>Small context</h3>Each agent loads only the documents of its role.</div>
-    <div><h3>Clear ownership</h3>Each agent writes only its own documents.</div>
-    <div><h3>In parallel</h3>Different use cases can be at different stages.</div>
-  </div>
 </section>
 
 </div>
