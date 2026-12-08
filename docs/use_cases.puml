@@ -1,0 +1,71 @@
+@startuml Use Cases Overview
+left to right direction
+
+actor "Guest" as guest
+actor "Receptionist" as receptionist
+actor "Housekeeper" as housekeeper
+actor "Manager" as manager
+actor "Mail Server" as mail <<system>>
+
+receptionist <|-- manager
+housekeeper <|-- manager
+
+rectangle "Hotel Reservation System" {
+    usecase "UC-001\nSearch Availability" as UC001
+    usecase "UC-002\nMake Reservation" as UC002
+    usecase "UC-003\nView Own Reservation" as UC003
+    usecase "UC-004\nCancel Own Reservation" as UC004
+    usecase "UC-005\nCreate Reservation for Guest" as UC005
+    usecase "UC-006\nChange Reservation" as UC006
+    usecase "UC-007\nCancel Reservation for Guest" as UC007
+    usecase "UC-008\nSearch Reservations" as UC008
+    usecase "UC-009\nView Arrival List" as UC009
+    usecase "UC-010\nView Departure List" as UC010
+    usecase "UC-011\nCheck In Guest" as UC011
+    usecase "UC-012\nCheck Out Guest" as UC012
+    usecase "UC-013\nRecord No-Show" as UC013
+    usecase "UC-014\nView Room Overview" as UC014
+    usecase "UC-015\nView Cleaning List" as UC015
+    usecase "UC-016\nMark Room Clean" as UC016
+    usecase "UC-017\nReport Room Defect" as UC017
+    usecase "UC-018\nManage Room Categories" as UC018
+    usecase "UC-019\nManage Rooms" as UC019
+    usecase "UC-020\nSet Room Out of Service" as UC020
+    usecase "UC-021\nView Occupancy Report" as UC021
+    usecase "UC-022\nView Revenue Report" as UC022
+    usecase "UC-023\nManage Staff Members" as UC023
+}
+
+guest --> UC001
+guest --> UC002
+guest --> UC003
+guest --> UC004
+
+receptionist --> UC005
+receptionist --> UC006
+receptionist --> UC007
+receptionist --> UC008
+receptionist --> UC009
+receptionist --> UC010
+receptionist --> UC011
+receptionist --> UC012
+receptionist --> UC013
+receptionist --> UC014
+
+housekeeper --> UC015
+housekeeper --> UC016
+housekeeper --> UC017
+
+manager --> UC018
+manager --> UC019
+manager --> UC020
+manager --> UC021
+manager --> UC022
+manager --> UC023
+
+UC002 --> mail
+
+note "A manager can perform all functions\nof the receptionist and the housekeeper." as N1
+manager .. N1
+
+@enduml
