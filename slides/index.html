@@ -699,10 +699,11 @@ BR-001 A reservation is at least one night.</div>
     <tr><td>Persistence</td><td>jOOQ</td><td><code>jooq-persistence</code></td><td><code>jooq-persistence-test</code></td></tr>
     <tr><td>Service</td><td>Spring Boot 4.1</td><td><code>spring-service</code></td><td><code>spring-service-test</code></td></tr>
     <tr class="hl"><td>UI</td><td>Vaadin Flow 25</td><td><code>vaadin-flow-ui</code></td><td><code>vaadin-flow-ui-test</code></td></tr>
-    <tr><td>E2E</td><td>Playwright, Drama Finder</td><td>–</td><td><code>vaadin-e2e-test</code></td></tr>
+    <tr><td>E2E</td><td>Playwright, Drama Finder</td><td>–</td><td><code>vaadin-e2e-test</code> <span class="small">(test cases only)</span></td></tr>
   </table>
   <ul style="margin-top:0.9em; font-size:0.88em">
     <li><code>/use-case-implement</code> runs the skills bottom-up, as recorded in <code>docs/architecture/stack.md</code></li>
+    <li><code>/use-case-test</code> writes only the Browserless test in the UI layer. <b>E2E scope:</b> <i>Test cases only</i>, so Playwright is for the TC journeys</li>
     <li>The stack file is executable architecture. Choosing a plugin is an architecture decision</li>
     <li>The first use case sets the style: the skills follow the patterns they find</li>
   </ul>
@@ -822,14 +823,14 @@ BR-001 A reservation is at least one night.</div>
   </div>
   <div class="cmd">
     <code>/use-case-test UC-###</code>
-    <code class="alt">./mvnw verify</code>
+    <code class="alt">./mvnw test</code>
     <code>/use-case-coverage UC-###</code>
   </div>
   <div class="lab-grid">
     <div>
       <h3>Review</h3>
       <ul>
-        <li>Browserless test and Playwright <code>*IT</code> in <code>src/test/java</code></li>
+        <li>The Browserless test <code>UC###…Test</code> in <code>src/test/java</code>, no Playwright <code>*IT</code></li>
         <li>The coverage matrix: which step, flow or rule has no code or no test?</li>
       </ul>
     </div>
