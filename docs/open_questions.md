@@ -124,3 +124,33 @@ see the whole offer of the hotel.
 **Answer:** Confirmed  
 **Answered by:** Simon Martinelli, 2026-12-08  
 **Resolved in:** UC-001 step 6  
+
+## OQ-009: Must the availability search be available in German and English?
+
+**Element:** UC-001  
+**Raised by:** /use-case-implement, 2026-12-08  
+**Blocking:** No  
+**Status:** Open  
+**Assumed:** English only, because the **Requirements:** line of UC-001 links FR-001, NFR-004, and C-006 but not NFR-005.  
+
+NFR-005 requires all pages to be available in German and English, which includes the availability search. Readings:
+(a) UC-001 links NFR-005 as well, and the view gets German and English texts; (b) NFR-005 is realized in a later
+step for all pages together, and UC-001 stays English only for now.
+
+## OQ-010: What is the exact wording of the messages of the availability search?
+
+**Element:** UC-001 A1, A2, A3  
+**Raised by:** /vaadin-flow-ui-test, 2026-12-08  
+**Blocking:** No  
+**Status:** Answered  
+**Assumed:** The texts the view shows today.  
+
+A1, A2, and A3 say what each message must convey but not its wording, so a test cannot assert the full message.
+The texts in question: A1 "Enter the arrival date.", "Enter the departure date.", "Enter the number of persons.",
+"The number of persons must be at least 1.", "The departure date must be after the arrival date.", "The arrival date
+must not be in the past.", "A stay must not be longer than 30 nights.", "The arrival date must be at most 12 months
+from today."; A2 "No room category accommodates {n} persons. The reception can arrange a stay in several rooms.";
+A3 "No room is available for the requested stay. Please try other dates."
+
+**Answer:** Confirmed: the texts above are the specified wording.  
+**Answered by:** Simon Martinelli, 2026-12-08  

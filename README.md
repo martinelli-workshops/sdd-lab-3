@@ -44,7 +44,7 @@ Read them, then continue with the next AI Unified Process steps:
 3. `/use-case-spec UC-001`: specify a use case
 4. `/use-case-implement UC-001`: implement it layer by layer (Flyway migration, jOOQ repository, Spring service,
    Vaadin view)
-5. `/use-case-test UC-001`: test it (Browserless tests for the view, Playwright browser test), then
+5. `/use-case-test UC-001`: test it (Browserless tests for the view; Playwright is used only for TC-* journeys), then
    `/use-case-coverage UC-001`
 6. Change a business rule in the use case, check the impact with `/spec-review`, then run implement, test and
    coverage again
