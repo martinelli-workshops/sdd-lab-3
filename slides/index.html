@@ -185,7 +185,7 @@ body { background: var(--paper); color: var(--ink); margin: 0; }
 
 /* Skill chains for the scenario workflows */
 .chain { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3em 0.35em; }
-.chain code, .agents code { white-space: nowrap; }
+.chain code { white-space: nowrap; }
 .chain .arr { color: var(--muted); font-family: var(--font-mono); }
 .chain .opt { opacity: 0.7; }
 .flows table { font-size: 0.6em; }
@@ -309,7 +309,7 @@ body { background: var(--paper); color: var(--ink); margin: 0; }
     <div class="t">1:50</div><div class="lab">Lab 3 · Implement the use case</div><div class="d">25'</div>
     <div class="t">2:15</div><div class="lab">Lab 4 · Tests and coverage</div><div class="d">15'</div>
     <div class="t">2:30</div><div class="lab">Lab 5 · Change a requirement</div><div class="d">15'</div>
-    <div class="t">2:45</div><div>New features, brownfield, lessons from projects, risks</div><div class="d">10'</div>
+    <div class="t">2:45</div><div>Outlook: processes, test cases, E2E. New features, brownfield, lessons, risks</div><div class="d">10'</div>
     <div class="t">2:55</div><div>Wrap-up and questions</div><div class="d">5'</div>
   </div>
 </section>
@@ -395,20 +395,19 @@ body { background: var(--paper); color: var(--ink); margin: 0; }
     Both keep living specs, so this is not "living vs. throw-away". The difference is the unit of work and the shape of the truth.
     AI Unified Process: the reader opens one use case and sees the current behavior, with business rules traced to code and tests.
     OpenSpec: the reader opens the capability spec; the why of each change sits in the archived proposals.
-    For the Agentic Platform: the process part (roles, gates) is what maps to dedicated agents. Details on 1 December.
+    For the Agentic Platform: the process part (roles, gates) is what maps to dedicated agents.
   </aside>
 </section>
 
 <section>
   <div class="eyebrow"><b>AI Unified Process</b><span>0:18</span></div>
   <h2>AI Unified Process at a glance</h2>
-  <div class="diagram"><img src="aiup-workflow.svg" style="max-height:none; width:100%" alt="The skills of the AI Unified Process by phase: /requirements in Inception; /entity-model, /use-case-diagram, the optional /business-process, and /stack in Elaboration; /use-case-spec, /use-case-implement, /use-case-test, /use-case-coverage, /test-case and /test-case-implement in Construction; /acceptance-protocol, /user-guide and /release-notes in Transition. /spec-review, /next, /open-questions and /reverse-engineer run at any point."></div>
+  <div class="diagram"><img src="aiup-workflow.svg" style="max-height:none; width:100%" alt="The skills of the AI Unified Process by phase: /requirements in Inception; /entity-model, /use-case-diagram, the optional /business-process, and /stack in Elaboration; /use-case-spec, /spec-review between the specification and the code, /use-case-implement, /use-case-test, /use-case-coverage, /test-case and /test-case-implement in Construction; /acceptance-protocol, /user-guide and /release-notes in Transition. /spec-review, /next, /open-questions and /reverse-engineer run at any point."></div>
   <aside class="notes">
     Iterative: one use case at a time, from spec to tested code.
     Every step is a skill with a template, so the output has the same structure every time.
     Traceable: requirement → use case → business rule → code → test.
   </aside>
-  <div class="source"><a href="https://unifiedprocess.ai" target="_blank" rel="noopener">unifiedprocess.ai</a></div>
 </section>
 
 <section>
@@ -621,6 +620,18 @@ BR-001 A reservation is at least one night.</div>
   <aside class="notes">Show one generated use case from Lab 1 if someone has it. The skill asks questions first; answering them is the work.</aside>
 </section>
 
+<section>
+  <div class="eyebrow"><b>Use cases</b><span>1:03</span></div>
+  <h2>Every document has a status</h2>
+  <div class="diagram" style="padding:0.3em 0.5em"><img src="aiup-documents.svg" style="max-height:590px; width:100%" alt="The documents of the AI Unified Process with their status. Functional requirement: Open, In Progress, Implemented, Verified, derived from the linking use cases; Deferred and Rejected are scope decisions. Use case: Draft by /use-case-spec, Reviewed by you after /spec-review, Approved by the Product Owner, Implemented and Tested by you after /use-case-coverage, Done by /acceptance-protocol. Open question OQ-XXX: Open by any skill that finds a gap, Answered by a person via /open-questions, Resolved by the skill that changes the spec, or Withdrawn. Acceptance protocol: Open, then Closed."></div>
+  <aside class="notes">
+    The skills never promote a use case on their own: a person sets Reviewed, Approved, Implemented and Tested. /use-case-coverage only proposes the next status.
+    Open questions are the way to say "I don't know" instead of guessing. A blocking question that is Open or Answered keeps its use case from moving to Approved; /spec-review fails from Tested on.
+    Changing a use case that is already Reviewed or later moves it back: /use-case-spec suggests Draft, or Approved once the product owner approved the change. That is Lab 5.
+    Functional requirements derive their status from the use cases that link them.
+  </aside>
+</section>
+
 <!-- ============ LAB 2 ============ -->
 <section class="lab" data-background-color="var(--lab)">
   <div class="lab-head">
@@ -647,9 +658,9 @@ BR-001 A reservation is at least one night.</div>
     <div>
       <h3>Done when</h3>
       <ul>
-        <li>The agent's open questions are answered</li>
-        <li><code>/spec-review</code> shows no blocking findings for your use case</li>
-        <li>You would sign it as the hotel owner</li>
+        <li>No blocking open question left in <code>docs/open_questions.md</code></li>
+        <li><code>/spec-review</code> shows no blocking findings: set the status to <i>Reviewed</i></li>
+        <li>You would sign it as the hotel owner: <i>Approved</i></li>
         <li><b>Bonus:</b> which review finding surprised you?</li>
       </ul>
     </div>
@@ -677,10 +688,11 @@ BR-001 A reservation is at least one night.</div>
     <tr><td>Persistence</td><td>jOOQ</td><td><code>jooq-persistence</code></td><td><code>jooq-persistence-test</code></td></tr>
     <tr><td>Service</td><td>Spring Boot 4.1</td><td><code>spring-service</code></td><td><code>spring-service-test</code></td></tr>
     <tr class="hl"><td>UI</td><td>Vaadin Flow 25</td><td><code>vaadin-flow-ui</code></td><td><code>vaadin-flow-ui-test</code></td></tr>
-    <tr><td>E2E</td><td>Playwright, Drama Finder</td><td>–</td><td><code>vaadin-e2e-test</code></td></tr>
+    <tr><td>E2E</td><td>Playwright, Drama Finder</td><td>–</td><td><code>vaadin-e2e-test</code> <span class="small">(test cases only)</span></td></tr>
   </table>
   <ul style="margin-top:0.9em; font-size:0.88em">
     <li><code>/use-case-implement</code> runs the skills bottom-up, as recorded in <code>docs/architecture/stack.md</code></li>
+    <li><code>/use-case-test</code> writes only the Browserless test in the UI layer. <b>E2E scope:</b> <i>Test cases only</i>, so Playwright is for the TC journeys</li>
     <li>The stack file is executable architecture. Choosing a plugin is an architecture decision</li>
     <li>The first use case sets the style: the skills follow the patterns they find</li>
   </ul>
@@ -781,7 +793,7 @@ BR-001 A reservation is at least one night.</div>
       <h3>Done when</h3>
       <ul>
         <li>The application starts and the main scenario works</li>
-        <li>The agent recorded gaps in <code>docs/open_questions.md</code> instead of guessing</li>
+        <li>The agent recorded gaps in <code>docs/open_questions.md</code> instead of guessing; <code>/open-questions</code> lists them</li>
         <li><b>Bonus:</b> ask the agent which design decisions it made for you</li>
       </ul>
     </div>
@@ -800,14 +812,14 @@ BR-001 A reservation is at least one night.</div>
   </div>
   <div class="cmd">
     <code>/use-case-test UC-###</code>
-    <code class="alt">./mvnw verify</code>
+    <code class="alt">./mvnw test</code>
     <code>/use-case-coverage UC-###</code>
   </div>
   <div class="lab-grid">
     <div>
       <h3>Review</h3>
       <ul>
-        <li>Browserless test and Playwright <code>*IT</code> in <code>src/test/java</code></li>
+        <li>The Browserless test <code>UC###…Test</code> in <code>src/test/java</code>, no Playwright <code>*IT</code></li>
         <li>The coverage matrix: which step, flow or rule has no code or no test?</li>
       </ul>
     </div>
@@ -815,6 +827,7 @@ BR-001 A reservation is at least one night.</div>
       <h3>Done when</h3>
       <ul>
         <li>The tests are green and the gaps are closed or explained</li>
+        <li>Set the status <code>/use-case-coverage</code> proposes: <i>Implemented</i>, then <i>Tested</i></li>
         <li>You noted the tokens for this use case, spec to test</li>
         <li><b>Bonus:</b> <code>/use-case-coverage UC-### html</code> and open the report in <code>docs/coverage</code></li>
       </ul>
@@ -852,7 +865,7 @@ BR-001 A reservation is at least one night.</div>
     <div class="box" style="border-color:var(--accent)">
       <h3>Correction after implementation</h3>
       <p class="muted small">Code and tests exist. The behavior is wrong or the rule changed.</p>
-      <div class="chain small" style="margin:0.4em 0 0.6em"><code>/use-case-spec</code><span class="arr">→</span><code>/use-case-implement</code><span class="arr">→</span><code>/use-case-test</code><span class="arr">→</span><code>/use-case-coverage</code></div>
+      <div class="chain small" style="margin:0.4em 0 0.6em"><code>/use-case-spec</code><span class="arr">→</span><code>/spec-review</code><span class="arr">→</span><code>/use-case-implement</code><span class="arr">→</span><code>/use-case-test</code><span class="arr">→</span><code>/use-case-coverage</code></div>
       <ul>
         <li>Correct the use case first, never only the code</li>
         <li>Failing tests show where code no longer matches</li>
@@ -874,6 +887,7 @@ BR-001 A reservation is at least one night.</div>
   </div>
   <p class="small" style="margin:0 0 0.2em">The hotel owners: <b>“A stay is at most 14 nights.”</b> Change the use case first.</p>
   <div class="cmd" style="grid-template-columns: auto auto; justify-content: start; column-gap: 0.6em">
+    <code>/use-case-spec UC-###</code>
     <code>/spec-review UC-###</code>
     <code>/use-case-implement UC-###</code>
     <code>/use-case-test UC-###</code>
@@ -885,6 +899,7 @@ BR-001 A reservation is at least one night.</div>
       <ul>
         <li>The spec diff: a new or changed <code>BR-###</code></li>
         <li>Which tests failed before the code was updated?</li>
+        <li>The status: back to <i>Draft</i> or <i>Approved</i>, then <i>Tested</i> again</li>
       </ul>
     </div>
     <div>
@@ -897,9 +912,44 @@ BR-001 A reservation is at least one night.</div>
   </div>
 </section>
 
+<!-- ============ OUTLOOK: PROCESSES, TEST CASES, E2E ============ -->
+<section>
+  <div class="eyebrow"><b>Outlook</b><span>2:45</span></div>
+  <h2>Beyond one use case</h2>
+  <div class="chain small" style="margin:-0.2em 0 0.7em"><code>/business-process</code><span class="arr">→</span><code>/test-case BP-###</code><span class="arr">→</span><code>/test-case-implement TC-###</code></div>
+  <div class="cols3" style="font-size:0.8em">
+    <div class="box">
+      <h3>Business process</h3>
+      <ul>
+        <li>BPMN in <code>docs/processes</code></li>
+        <li>One lane per actor</li>
+        <li>Every activity is one use case</li>
+        <li class="muted">Reserve, check in, check out</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Test case</h3>
+      <ul>
+        <li>Chains use cases into a journey</li>
+        <li>Flow table with concrete test data</li>
+        <li>One per path through the process</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>E2E test</h3>
+      <ul>
+        <li>Playwright with Drama Finder</li>
+        <li><code>TC###…IT</code>, one step per Flow row</li>
+        <li>Runs in <code>./mvnw verify</code></li>
+      </ul>
+    </div>
+  </div>
+  <p class="kicker">One use case: Browserless, in process. A journey: Playwright, in the browser.</p>
+</section>
+
 <!-- ============ SCENARIOS BEYOND THE LAB ============ -->
 <section>
-  <div class="eyebrow"><b>Scenarios</b><span>2:45</span></div>
+  <div class="eyebrow"><b>Scenarios</b><span>2:46</span></div>
   <h2>New feature or correction?</h2>
   <table>
     <tr><th>The request</th><th>What it becomes</th><th>Skills</th></tr>
@@ -955,7 +1005,6 @@ BR-001 A reservation is at least one night.</div>
         <li>The agent builds faster than the business can decide what it wants</li>
         <li>Unclear requirements give plausible but wrong code</li>
         <li>Large legacy code does not fit. The agent sees only what you give it</li>
-        <li>Modularity is now a requirement: self-contained systems keep the context small</li>
         <li>A short use case is cheaper than reading a whole module</li>
       </ul>
     </div>
@@ -970,11 +1019,38 @@ BR-001 A reservation is at least one night.</div>
       </ul>
     </div>
   </div>
-  <p class="small muted" style="margin-top:0.9em">Teams get smaller (1–2 developers per system), move from sprints to Kanban and track progress per use case.</p>
 </section>
 
 <section>
   <div class="eyebrow"><b>Practice</b><span>2:50</span></div>
+  <h2>Impact on architecture and teams</h2>
+  <div class="cols">
+    <div class="box">
+      <h3>Architecture</h3>
+      <ul>
+        <li><b>Modularity is a requirement:</b> self-contained systems keep the context small</li>
+        <li><b>Vertical slices:</b> one use case cuts through all layers, built bottom-up</li>
+        <li><b>One way per layer:</b> the agent copies patterns, good and bad</li>
+        <li><b>Decide early, enforce always:</b> ADRs and the stack before the first use case, ArchUnit as a sensor</li>
+        <li><b>Boring technology wins:</b> frameworks the model knows well</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Teams</h3>
+      <ul>
+        <li><b>Smaller teams:</b> 1–2 developers per system</li>
+        <li><b>The work moves</b> from typing code to writing specs and reviewing</li>
+        <li><b>Business sits closer:</b> one owner per use case answers the open questions</li>
+        <li><b>Kanban instead of sprints:</b> progress per use case and its status</li>
+        <li><b>The harness is a team asset:</b> skills and rules are versioned and reviewed like code</li>
+      </ul>
+    </div>
+  </div>
+  <p class="small muted" style="margin-top:0.9em">Juniors need deliberate practice: reviewing generated code is not the same as learning to write it.</p>
+</section>
+
+<section>
+  <div class="eyebrow"><b>Practice</b><span>2:51</span></div>
   <h2>Risk-based review at Anthropic</h2>
   <div class="review">
     <ol class="steps">
@@ -1008,7 +1084,7 @@ BR-001 A reservation is at least one night.</div>
 </section>
 
 <section>
-  <div class="eyebrow"><b>Token economy</b><span>2:51</span></div>
+  <div class="eyebrow"><b>Token economy</b><span>2:52</span></div>
   <h2>Input tokens drive the cost</h2>
   <div class="cols">
     <div>
@@ -1031,7 +1107,7 @@ BR-001 A reservation is at least one night.</div>
 </section>
 
 <section>
-  <div class="eyebrow"><b>Risks</b><span>2:52</span></div>
+  <div class="eyebrow"><b>Risks</b><span>2:53</span></div>
   <h2>Risks and how to handle them</h2>
   <table>
     <tr><th>Risk</th><th>Mitigation</th></tr>
@@ -1045,7 +1121,7 @@ BR-001 A reservation is at least one night.</div>
 </section>
 
 <section>
-  <div class="eyebrow"><b>Practice</b><span>2:53</span></div>
+  <div class="eyebrow"><b>Practice</b><span>2:54</span></div>
   <h2>Where it helps, and where it does not</h2>
   <div class="cols">
     <div class="box" style="border-color:var(--accent)">
@@ -1097,21 +1173,6 @@ BR-001 A reservation is at least one night.</div>
     <dt>AI Unified Process</dt><dd><a href="https://unifiedprocess.ai" target="_blank" rel="noopener">unifiedprocess.ai</a></dd>
     <dt>Lab</dt><dd><a href="https://github.com/martinelli-workshops/sdd-lab-3" target="_blank" rel="noopener">github.com/martinelli-workshops/sdd-lab-3</a></dd>
   </dl>
-</section>
-
-<!-- ============ BACKUP ============ -->
-<section class="agents">
-  <div class="eyebrow"><b>Backup</b><span>Agentic Platform</span></div>
-  <h2>From skills to dedicated agents</h2>
-  <table>
-    <tr><th>Agent</th><th>Skills</th><th>Produces</th></tr>
-    <tr><td><b>Requirements</b></td><td><code>/requirements</code> <code>/open-questions</code></td><td>Requirements catalog, glossary, open questions</td></tr>
-    <tr><td><b>Specification</b></td><td><code>/use-case-diagram</code> <code>/entity-model</code> <code>/use-case-spec</code> <code>/reverse-engineer</code></td><td>Use cases, entity model</td></tr>
-    <tr><td><b>Implementation</b></td><td><code>/use-case-implement</code> and the layer skills</td><td>Code with UC/BR markers</td></tr>
-    <tr><td><b>Test</b></td><td><code>/use-case-test</code> <code>/test-case</code> <code>/test-case-implement</code></td><td>Tests per flow and business rule</td></tr>
-    <tr class="hl"><td><b>Review</b></td><td><code>/spec-review</code> <code>/use-case-coverage</code></td><td>Findings, impact analysis, coverage matrix</td></tr>
-  </table>
-  <p class="small muted" style="margin-top:0.8em">The use cases are the contract between the agents. Each agent reads and writes only its own artifacts. Details on 1 December.</p>
 </section>
 
 </div>
